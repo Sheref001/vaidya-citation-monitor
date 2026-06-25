@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Replace this with the exact title of one of your papers",
+    "authors": ["Your Full Name", "Coauthor Name"],
+    "doi": "10.xxxx/example-doi",
+    "arxiv_id": "2401.01234"
+  },
+  {
+    "title": "Add every paper you want the monitor to detect",
+    "authors": ["Your Full Name"],
+    "doi": "",
+    "arxiv_id": ""
+  }
+]
+

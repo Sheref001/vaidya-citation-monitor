@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vaidya citation monitoring dashboard">
+  <title>Vaidya Citation Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Research watch</p>
+      <h1>Vaidya Citation Monitor</h1>
+      <p class="lede">Daily arXiv screening for Vaidya spacetime, dynamical black holes, trapping horizons, shadows, and quasinormal modes.</p>
+    </div>
+    <a id="run-workflow" class="button" href="#" target="_blank" rel="noopener">Run a new search</a>
+  </header>
+
+  <main>
+    <section class="metrics" aria-label="Monitor status">
+      <article><span>Last run</span><strong id="last-run">Loading…</strong></article>
+      <article><span>Papers stored</span><strong id="paper-count">—</strong></article>
+      <article><span>New in last run</span><strong id="new-count">—</strong></article>
+      <article><span>High relevance</span><strong id="high-count">—</strong></article>
+    </section>
+
+    <section class="panel controls">
+      <div>
+        <label for="search">Filter papers</label>
+        <input id="search" type="search" placeholder="Title, author, topic, arXiv ID">
+      </div>
+      <div>
+        <label for="status-filter">Citation status</label>
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="cites_your_work">Cites your work</option>
+          <option value="no_citation_detected">No citation detected</option>
+          <option value="unknown">Unknown/manual review</option>
+          <option value="not_checked">Not checked</option>
+        </select>
+      </div>
+      <div>
+        <label for="minimum-score">Minimum score</label>
+        <input id="minimum-score" type="number" min="0" step="0.5" value="0">
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">Results</p>
+        <h2>Monitored papers</h2>
+      </div>
+      <p id="result-count"></p>
+    </section>
+    <section id="papers" class="paper-grid" aria-live="polite"></section>
+
+    <section class="panel report-panel">
+      <div>
+        <p class="eyebrow">Archive</p>
+        <h2>Markdown reports</h2>
+      </div>
+      <ul id="reports"></ul>
+    </section>
+
+    <section class="panel how-to">
+      <p class="eyebrow">Manual web form</p>
+      <h2>Run with custom settings</h2>
+      <p>The button above opens GitHub Actions. Select <strong>Run workflow</strong>, then enter the lookback period and relevance thresholds. GitHub runs Python securely and republishes this dashboard.</p>
+      <p class="muted">The site never sends email. Draft outreach appears only in generated reports after manual review is recommended.</p>
+    </section>
+  </main>
+
+  <footer>Generated from the repository’s GitHub Actions workflow. <span id="generated-at"></span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
